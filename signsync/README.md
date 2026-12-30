@@ -1,5 +1,7 @@
 # SignSync — Real-Time Sign Language Recognition
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/202217b3768/Assignment/blob/signsync-midsem/signsync/colab/signsync_colab_training.ipynb)
+
 **Course:** BSDCHZC499T (Dissertation / Project Work)  
 **Institution:** Birla Institute of Technology & Science (BITS), Pilani — WILP  
 **Student:** Nathi Pavan (`202217B3768`)  
@@ -20,8 +22,8 @@ signsync/
 ├── recognize.py                        # Flask web app for live real-time sign recognition (threshold = 0.70)
 ├── requirements.txt                    # Pinned Python 3.11 dependencies
 ├── README.txt                          # Quick Windows setup & run commands
-└── kaggle/
-    └── signsync_kaggle_training.ipynb  # Kaggle-ready notebook for cloud GPU training & evaluation
+└── colab/
+    └── signsync_colab_training.ipynb   # Google Colab notebook for cloud GPU/CPU training & evaluation
 ```
 
 ## Quick Start (Windows, Python 3.11 64-bit)
@@ -40,11 +42,11 @@ python app.py test   # Capture unseen test samples into Test/<LETTER>/
 ```
 Open `http://127.0.0.1:5000` in Chrome/Edge, place your hand inside the ROI box `(0, 40, 300, 360)`, and press `A–Z`.
 
-### 2. Train the Model
+### 2. Train the Model (Local or Google Colab)
 ```cmd
 python train.py
 ```
-Outputs `model.keras` and `labels.txt`.
+Or open `colab/signsync_colab_training.ipynb` directly in **Google Colab** (`https://colab.research.google.com`) using the badge above, mount Google Drive with your `Image/` folder, run all cells, and download `model.keras` and `labels.txt` into `C:\signsync\`.
 
 ### 3. Evaluate on Unseen Test Set
 ```cmd
@@ -57,7 +59,3 @@ Outputs per-letter accuracy table (`results.csv`) and confusion matrix (`confusi
 python recognize.py
 ```
 Open `http://127.0.0.1:5000` to view real-time predictions with confidence scores.
-
-## Kaggle Training Notebook
-
-For cloud training on Kaggle (`https://www.kaggle.com/nathipavan`), upload `kaggle/signsync_kaggle_training.ipynb` to Kaggle Notebooks, attach an ASL/SignSync image dataset, run all cells, and download the generated `model.keras` and `labels.txt` into `C:\signsync\`.
