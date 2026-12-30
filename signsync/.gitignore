@@ -1,0 +1,11 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.keras
+labels.txt
+Image/
+Test/
+results.csv
+confusion_matrix.png
+.DS_Store
